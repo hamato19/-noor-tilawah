@@ -6,13 +6,16 @@
   <meta name="google-site-verification" content="google013518ef4f364a10" />
   <meta name="theme-color" content="#095a26" />
   <meta name="description" content="نور القرآن الكريم | المصحف الكريم كاملاً مع التلاوة الصوتية، الأذكار اليومية، المسبحة الإلكترونية، أوقات الصلاة والإقامة، ومقرر القرآن في المنهج السعودي." />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="نور القرآن" />
   <title>نور القرآن الكريم | المصحف والأذكار والصلاة والمنهج</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5" />
-  <link rel="apple-touch-icon" href="./icon-512.png?v=5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=6" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=6" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=6" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -688,6 +691,21 @@
       margin-top: 6px;
     }
 
+    .install-guide-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .install-guide-box strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
     .floating-player {
       position: fixed;
       bottom: calc(66px + var(--safe-bottom));
@@ -794,7 +812,9 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -821,7 +841,7 @@
 <body>
   <div class="mini-bar">
     <a href="./index.html" class="brand-logo-link" aria-label="نور القرآن الكريم">
-      <img src="./icon-192.png?v=5" alt="شعار نور القرآن الكريم" />
+      <img src="./icon-192.png?v=6" alt="شعار نور القرآن الكريم" />
     </a>
     <div class="mini-status" id="topPrayerPill">
       <div><span>القادمة:</span> <strong>--:--:--</strong></div>
@@ -830,8 +850,7 @@
     <div class="mini-actions">
       <button class="chip-btn" id="shareSiteBtn" title="مشاركة التطبيق">مشاركة</button>
       <button class="chip-btn gold" id="supportOpenBtn" title="التواصل والدعم">دعم</button>
-      <button class="chip-btn accent" id="installAppBtn" style="display:none;">تثبيت</button>
-      <a href="./install.html" class="chip-btn accent" id="installPageLink">تحميل</a>
+      <button class="chip-btn accent" id="installAppBtn">تثبيت</button>
       <button class="chip-btn" id="themeBtn">ليلي</button>
     </div>
   </div>
@@ -1018,6 +1037,39 @@
     </section>
   </main>
 
+  <div class="modal-backdrop" id="installModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>تثبيت تطبيق نور القرآن الكريم</h3>
+        <button class="chip-btn" id="installCloseBtn">✕</button>
+      </div>
+
+      <div id="installStatusNote" style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+        ثبّت التطبيق على الشاشة الرئيسية للوصول السريع دون شريط متصفح.
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <button class="chip-btn accent" id="triggerNativeInstallBtn" style="width:100%;justify-content:center;padding:10px;">
+          📲 تثبيت مباشر على الجهاز (أندرويد / متصفحات الداعمة)
+        </button>
+      </div>
+
+      <div class="install-guide-box">
+        <strong>📱 للأندرويد (Chrome / Samsung Internet):</strong>
+        إذا لم تظهر نافذة التثبيت تلقائياً، افتح قائمة المتصفح (⋮) واختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.
+      </div>
+
+      <div class="install-guide-box">
+        <strong> للآيفون والآيباد (Safari):</strong>
+        اضغط زر <strong>المشاركة</strong> (مربع يتجه للأعلى) في أسفل أو أعلى Safari ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.
+      </div>
+
+      <button class="chip-btn" id="copyInstallLinkBtn" style="width:100%;justify-content:center;padding:8px;">
+        📋 نسخ رابط الموقع للفتح في المتصفح
+      </button>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="supportModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1082,27 +1134,74 @@
     window.addEventListener('offline', syncNetworkState);
     syncNetworkState();
 
+    // ضبط التثبيت للأندرويد والآيفون
     let deferredPrompt = null;
-    const installBtn = document.getElementById('installAppBtn');
-    const installLink = document.getElementById('installPageLink');
+    const installHeaderBtn = document.getElementById('installAppBtn');
+    const installModal = document.getElementById('installModal');
+    const installStatusNote = document.getElementById('installStatusNote');
+    const triggerNativeInstallBtn = document.getElementById('triggerNativeInstallBtn');
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
     if (isStandalone) {
-      installLink.style.display = 'none';
+      installHeaderBtn.textContent = 'مثبّت ✓';
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.style.display = 'inline-flex';
+      installStatusNote.textContent = 'التثبيت المباشر متاح الآن على جهازك بنقرة واحدة.';
     });
 
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
+    window.addEventListener('appinstalled', () => {
       deferredPrompt = null;
-      installBtn.style.display = 'none';
+      installHeaderBtn.textContent = 'مثبّت ✓';
+      installModal.classList.remove('open');
+      showNotice('تم تثبيت تطبيق نور القرآن الكريم على جهازك بنجاح.');
+    });
+
+    function openInstallModal() {
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isStandalone) {
+        installStatusNote.textContent = 'التطبيق مثبّت ويعمل بالفعل في وضع التطبيق المستقل.';
+      } else if (deferredPrompt) {
+        installStatusNote.textContent = 'اضغط زر «تثبيت مباشر على الجهاز» لإضافة نور القرآن الكريم.';
+      } else if (isIOS) {
+        installStatusNote.textContent = 'أنت تستخدم جهاز آيفون/آيباد: اتبع خطوات Safari أدناه لإضافته للشاشة الرئيسية.';
+      } else {
+        installStatusNote.textContent = 'إذا لم يظهر التثبيت الفوري، استخدم خطوات قائمة المتصفح أو انسخ الرابط.';
+      }
+      installModal.classList.add('open');
+    }
+
+    installHeaderBtn.addEventListener('click', openInstallModal);
+    document.getElementById('installCloseBtn').addEventListener('click', () => {
+      installModal.classList.remove('open');
+    });
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) installModal.classList.remove('open');
+    });
+
+    triggerNativeInstallBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice?.outcome === 'accepted') {
+          installModal.classList.remove('open');
+        }
+      } else {
+        showNotice('اتبع خطوات التثبيت الموضحة لنظام أندرويد أو آيفون في النافذة.');
+      }
+    });
+
+    document.getElementById('copyInstallLinkBtn').addEventListener('click', async () => {
+      const targetUrl = 'https://noor-tilawah.vercel.app/';
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(targetUrl);
+          showNotice('تم نسخ رابط التطبيق: ' + targetUrl);
+        }
+      } catch (_) {}
     });
 
     function showNotice(msg) {
