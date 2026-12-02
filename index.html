@@ -168,6 +168,37 @@
       padding: 12px 14px;
     }
 
+    .notify-prompt-bar {
+      display: none;
+      background: linear-gradient(135deg, var(--primary), #0d7432);
+      color: #fff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(9, 90, 38, 0.22);
+    }
+
+    .notify-prompt-bar.show {
+      display: flex;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    .notify-prompt-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .notify-prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .view {
       display: none;
     }
@@ -641,6 +672,14 @@
   </div>
 
   <main class="app-shell">
+    <div id="notifyPromptBar" class="notify-prompt-bar">
+      <div class="notify-prompt-text">🔔 فعّل الإشعارات لاستقبال تنبيهات الصلاة والإقامة والتذكير كل 10 دقائق</div>
+      <div class="notify-prompt-actions">
+        <button class="chip-btn" id="enableNotifyBannerBtn" style="background:#fff;color:#095a26;border-color:#fff;">تفعيل الآن</button>
+        <button class="chip-btn" id="closeNotifyBannerBtn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);">✕</button>
+      </div>
+    </div>
+
     <div id="silentBanner" class="silent-banner">
       🔇 حان الآن وقت الإقامة — تم تفعيل وضع السكينة داخل التطبيق وإيقاف الأصوات مؤقتاً. يُنصح بتفعيل وضع الصامت/عدم الإزعاج في هاتفك.
       <button class="chip-btn" id="dismissSilentBtn" style="margin-top:6px;">إغلاق التنبيه</button>
@@ -849,6 +888,55 @@
       toast.style.display = 'block';
       toast.textContent = msg;
     }
+
+    const notifyPromptBar = document.getElementById('notifyPromptBar');
+    function updateNotifyPromptVisibility() {
+      if (!('Notification' in window)) {
+        notifyPromptBar.classList.remove('show');
+        return;
+      }
+      if (Notification.permission === 'default') {
+        notifyPromptBar.classList.add('show');
+      } else {
+        notifyPromptBar.classList.remove('show');
+      }
+    }
+
+    async function requestAppNotifications(silentIfBlocked = false) {
+      if (!('Notification' in window)) {
+        if (!silentIfBlocked) showNotice('متصفحك لا يدعم إشعارات النظام المباشرة.');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        notifyPromptBar.classList.remove('show');
+        if (!silentIfBlocked) showNotice('الإشعارات مفعّلة بالفعل.');
+        return;
+      }
+      try {
+        const permission = await Notification.requestPermission();
+        updateNotifyPromptVisibility();
+        if (permission === 'granted') {
+          showNotice('تم تفعيل الإشعارات بنجاح.');
+          if (!isAppSilentNow) playAdhanChime();
+        } else if (!silentIfBlocked) {
+          showNotice('لم يتم منح إذن الإشعارات، يمكنك تفعيلها من إعدادات المتصفح.');
+        }
+      } catch (_) {
+        updateNotifyPromptVisibility();
+      }
+    }
+
+    document.getElementById('enableNotifyBannerBtn').addEventListener('click', () => requestAppNotifications(false));
+    document.getElementById('closeNotifyBannerBtn').addEventListener('click', () => {
+      notifyPromptBar.classList.remove('show');
+    });
+
+    window.addEventListener('load', () => {
+      updateNotifyPromptVisibility();
+      if ('Notification' in window && Notification.permission === 'default') {
+        requestAppNotifications(true);
+      }
+    });
 
     document.getElementById('shareSiteBtn').addEventListener('click', async () => {
       const shareData = {
@@ -1465,19 +1553,7 @@
       }
       playAdhanChime();
     });
-    document.getElementById('notifyBtn').addEventListener('click', async () => {
-      if (!('Notification' in window)) {
-        showNotice('متصفحك لا يدعم إشعارات النظام المباشرة.');
-        return;
-      }
-      const p = await Notification.requestPermission();
-      if (p === 'granted') {
-        showNotice('تم السماح بالإشعارات بنجاح.');
-        if (!isAppSilentNow) playAdhanChime();
-      } else {
-        showNotice('لم يتم منح إذن الإشعارات، يمكنك تفعيلها من إعدادات المتصفح.');
-      }
-    });
+    document.getElementById('notifyBtn').addEventListener('click', () => requestAppNotifications(false));
 
     initSurahs();
     renderDhikrCards();
