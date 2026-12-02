@@ -57,7 +57,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.7;
-      padding-bottom: calc(88px + var(--safe-bottom));
+      padding-bottom: calc(96px + var(--safe-bottom));
       transition: background 0.2s, color 0.2s;
       overflow-x: hidden;
     }
@@ -143,7 +143,7 @@
       gap: 4px;
       text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.1s, opacity 0.15s;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
     }
 
     .chip-btn:active {
@@ -166,6 +166,22 @@
       max-width: 820px;
       margin: 0 auto;
       padding: 12px 14px;
+    }
+
+    .offline-pill {
+      display: none;
+      background: #7c2d12;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .offline-pill.show {
+      display: block;
     }
 
     .notify-prompt-bar {
@@ -265,6 +281,8 @@
       padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .surah-head h2 {
@@ -294,6 +312,7 @@
 
     .ayah-row.playing {
       background: var(--highlight);
+      border-right: 3px solid var(--accent);
     }
 
     .ayah-txt {
@@ -317,7 +336,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 6px;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .mushaf-continuous {
@@ -353,7 +374,7 @@
     }
 
     .dhikr-card.done {
-      opacity: 0.55;
+      opacity: 0.6;
       border-color: var(--accent);
     }
 
@@ -546,15 +567,21 @@
       border-radius: 14px;
       padding: 8px 12px;
       display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
       z-index: 9998;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     .floating-player.visible {
       display: flex;
+    }
+
+    .fp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .fp-title {
@@ -564,13 +591,18 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 150px;
+      max-width: 170px;
+    }
+
+    .fp-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .floating-player audio {
-      height: 32px;
-      flex: 1;
-      min-width: 140px;
+      height: 30px;
+      width: 100%;
     }
 
     .bottom-nav {
@@ -672,6 +704,8 @@
   </div>
 
   <main class="app-shell">
+    <div id="offlinePill" class="offline-pill">أنت غير متصل بالإنترنت حالياً — يتم عرض البيانات المحفوظة محلياً.</div>
+
     <div id="notifyPromptBar" class="notify-prompt-bar">
       <div class="notify-prompt-text">🔔 فعّل الإشعارات لاستقبال تنبيهات الصلاة والإقامة والتذكير كل 10 دقائق</div>
       <div class="notify-prompt-actions">
@@ -702,11 +736,16 @@
             <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
             <option value="ar.hanirifai">هاني الرفاعي</option>
             <option value="ar.yasseraldossari">ياسر الدوسري</option>
+            <option value="ar.faresabbad">فارس عباد</option>
+            <option value="ar.nasserqatami">ناصر القطامي</option>
+            <option value="ar.muhammadayyoub">محمد أيوب</option>
+            <option value="ar.salahbudair">صلاح البدير</option>
           </select>
         </div>
         <div class="strip-tools">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="chip-btn accent" id="playAllBtn">▶ تشغيل السورة</button>
+            <button class="chip-btn" id="repeatToggleBtn">تكرار الآية: إيقاف</button>
             <button class="chip-btn" id="modeSwitchBtn">وضع المصحف</button>
             <button class="chip-btn" id="bookmarkResumeBtn" style="display:none;">آخر قراءة</button>
           </div>
@@ -750,6 +789,7 @@
           <option value="أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</option>
           <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</option>
           <option value="لَا إِلَهَ إِلَّا اللَّهُ">لَا إِلَهَ إِلَّا اللَّهُ</option>
+          <option value="حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</option>
         </select>
 
         <div class="tasbih-circle" id="tasbihBtn">
@@ -757,8 +797,8 @@
           <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">اضغط للتسبيح</span>
         </div>
 
-        <div style="display:flex;justify-content:center;gap:8px;">
-          <button class="chip-btn" id="tasbihResetBtn">تصفير</button>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button class="chip-btn" id="tasbihResetBtn">تصفير الدورة</button>
           <span class="chip-btn" id="tasbihTotalTxt">الإجمالي: 0</span>
         </div>
       </div>
@@ -831,9 +871,15 @@
   </div>
 
   <div class="floating-player" id="floatingPlayer">
-    <span class="fp-title" id="fpLabel">التلاوة</span>
+    <div class="fp-top">
+      <span class="fp-title" id="fpLabel">التلاوة</span>
+      <div class="fp-controls">
+        <button class="chip-btn" id="prevAyahBtn" style="padding:3px 7px;">السابقة</button>
+        <button class="chip-btn" id="nextAyahBtn" style="padding:3px 7px;">التالية</button>
+        <button class="chip-btn" id="closePlayerBtn" style="padding:3px 7px;">✕</button>
+      </div>
+    </div>
     <audio id="audioEl" controls preload="none"></audio>
-    <button class="chip-btn" id="closePlayerBtn" style="padding:4px 8px;">✕</button>
   </div>
 
   <nav class="bottom-nav">
@@ -859,6 +905,14 @@
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+
+    const offlinePill = document.getElementById('offlinePill');
+    function syncNetworkState() {
+      offlinePill.classList.toggle('show', !navigator.onLine);
+    }
+    window.addEventListener('online', syncNetworkState);
+    window.addEventListener('offline', syncNetworkState);
+    syncNetworkState();
 
     let deferredPrompt = null;
     const installBtn = document.getElementById('installAppBtn');
@@ -999,6 +1053,7 @@
     let currentAyahs = [];
     let activeAyahIdx = -1;
     let chainPlay = false;
+    let repeatCurrentAyah = false;
     let isMushafView = false;
     let quranFont = 1.75;
     let isAppSilentNow = false;
@@ -1011,6 +1066,13 @@
     document.getElementById('fontDownBtn').addEventListener('click', () => {
       quranFont = Math.max(1.25, +(quranFont - 0.15).toFixed(2));
       document.documentElement.style.setProperty('--quran-size', `${quranFont}rem`);
+    });
+
+    const repeatBtn = document.getElementById('repeatToggleBtn');
+    repeatBtn.addEventListener('click', () => {
+      repeatCurrentAyah = !repeatCurrentAyah;
+      repeatBtn.textContent = repeatCurrentAyah ? 'تكرار الآية: مفعل' : 'تكرار الآية: إيقاف';
+      repeatBtn.classList.toggle('accent', repeatCurrentAyah);
     });
 
     function safeJsonParse(raw, fallback = null) {
@@ -1138,7 +1200,8 @@
             <div class="ayah-txt">${a.text} <span class="ayah-tag">﴿${a.num}﴾</span></div>
             <div class="ayah-bar">
               <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">آية ${a.num}</span>
-              <div style="display:flex;gap:6px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="chip-btn" onclick="copyAyah(${a.idx})">نسخ</button>
                 <button class="chip-btn" onclick="markAyah(${a.idx})">علامة</button>
                 <button class="chip-btn accent" onclick="startAyah(${a.idx}, false)">▶ استماع</button>
               </div>
@@ -1146,6 +1209,19 @@
           </div>
         `).join('');
       }
+    }
+
+    async function copyAyah(idx) {
+      const ay = currentAyahs[idx];
+      const sName = document.getElementById('surahTitle').textContent;
+      if (!ay) return;
+      const formatted = `${ay.text} ﴿${ay.num}﴾ — ${sName}`;
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(formatted);
+          showNotice(`تم نسخ الآية (${ay.num}) من ${sName}.`);
+        }
+      } catch (_) {}
     }
 
     function markAyah(idx) {
@@ -1157,6 +1233,7 @@
       const bBtn = document.getElementById('bookmarkResumeBtn');
       bBtn.style.display = 'inline-flex';
       bBtn.textContent = `متابعة: ${meta?.name || ''} (${ay.num})`;
+      showNotice(`تم حفظ علامة القراءة عند ${meta?.name || ''} — آية ${ay.num}.`);
     }
 
     function startAyah(idx, autoNext = true) {
@@ -1180,8 +1257,21 @@
       document.getElementById(`ay-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+    document.getElementById('prevAyahBtn').addEventListener('click', () => {
+      if (activeAyahIdx > 0) startAyah(activeAyahIdx - 1, chainPlay);
+    });
+
+    document.getElementById('nextAyahBtn').addEventListener('click', () => {
+      if (activeAyahIdx + 1 < currentAyahs.length) startAyah(activeAyahIdx + 1, chainPlay);
+    });
+
     document.getElementById('audioEl').addEventListener('ended', () => {
-      if (chainPlay && activeAyahIdx + 1 < currentAyahs.length && !isAppSilentNow) {
+      if (isAppSilentNow) return;
+      if (repeatCurrentAyah && activeAyahIdx >= 0) {
+        startAyah(activeAyahIdx, chainPlay);
+        return;
+      }
+      if (chainPlay && activeAyahIdx + 1 < currentAyahs.length) {
         startAyah(activeAyahIdx + 1, true);
       }
     });
