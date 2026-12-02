@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="google-site-verification" content="google013518ef4f364a10" />
   <meta name="theme-color" content="#095a26" />
-  <meta name="description" content="نور القرآن الكريم | المصحف الكريم كاملاً مع التلاوة الصوتية، الأذكار اليومية، المسبحة الإلكترونية، وأوقات الصلاة والإقامة والتنبيهات." />
+  <meta name="description" content="نور القرآن الكريم | المصحف الكريم كاملاً مع التلاوة الصوتية، الأذكار اليومية، المسبحة الإلكترونية، أوقات الصلاة والإقامة، ومقرر القرآن في المنهج السعودي." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="نور القرآن" />
-  <title>نور القرآن الكريم | المصحف والأذكار والصلاة</title>
+  <title>نور القرآن الكريم | المصحف والأذكار والصلاة والمنهج</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5" />
   <link rel="apple-touch-icon" href="./icon-512.png?v=5" />
@@ -57,7 +57,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.7;
-      padding-bottom: calc(96px + var(--safe-bottom));
+      padding-bottom: calc(98px + var(--safe-bottom));
       transition: background 0.2s, color 0.2s;
       overflow-x: hidden;
     }
@@ -610,9 +610,87 @@
       display: block;
     }
 
+    .stage-filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .stage-chip {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stage-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grade-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .grade-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .sem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .sem-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+    }
+
+    .sem-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .syllabus-line {
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .syllabus-line strong {
+      color: var(--primary);
+    }
+
+    .surah-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
     .floating-player {
       position: fixed;
-      bottom: calc(64px + var(--safe-bottom));
+      bottom: calc(66px + var(--safe-bottom));
       left: 12px;
       right: 12px;
       max-width: 796px;
@@ -668,8 +746,8 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
       z-index: 9999;
     }
 
@@ -678,9 +756,9 @@
       border: none;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
@@ -695,7 +773,7 @@
     }
 
     .nav-icon {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1.2;
     }
 
@@ -716,9 +794,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
-      max-height: 86vh;
-      overflow-y: auto;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -740,59 +816,6 @@
       font-weight: 800;
       color: var(--primary);
     }
-
-    .stage-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .stage-tab-btn {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 7px 6px;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .stage-tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .grade-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-
-    .grade-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-
-    .grade-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .grade-surahs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
   </style>
 </head>
 <body>
@@ -805,7 +828,6 @@
       <div class="mini-iqama-sub" id="topIqamaCountdown">الإقامة: --:--:--</div>
     </div>
     <div class="mini-actions">
-      <button class="chip-btn" id="curriculumOpenBtn" title="المراحل الدراسية - المنهج السعودي">المنهج السعودي</button>
       <button class="chip-btn" id="shareSiteBtn" title="مشاركة التطبيق">مشاركة</button>
       <button class="chip-btn gold" id="supportOpenBtn" title="التواصل والدعم">دعم</button>
       <button class="chip-btn accent" id="installAppBtn" style="display:none;">تثبيت</button>
@@ -822,7 +844,7 @@
       </div>
       <div class="fk-title">تذكير قراءة سورة الكهف يوم الجمعة</div>
       <div class="fk-sub">
-        «مَن قرأَ سورةَ الكَهفِ يومَ الجُمعةِ أضاءَ لَهُ منَ النورِ ما بينَ الجمعتينِ» — اغتنم يوم الجمعة بقراءة سورة الكهف وتدبّرها.
+        «مَن قرأَ سورةَ الكَهفِ يومَ الجُمعةِ أضاءَ لَهُ منَ النورِ ما بينَ الجمعتينِ» — لا تنسَ قراءة سورة الكهف اليوم.
       </div>
       <div class="fk-actions">
         <button class="chip-btn" id="openKahfSurahBtn" style="background:#ffe28a;color:#10241e;border-color:#ffe28a;">📖 افتح سورة الكهف الآن</button>
@@ -980,26 +1002,21 @@
 
       <div class="prayer-list" id="prayerList"></div>
     </section>
-  </main>
 
-  <div class="modal-backdrop" id="curriculumModal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>المراحل الدراسية — المنهج السعودي</h3>
-        <button class="chip-btn" id="curriculumCloseBtn">✕</button>
+    <section id="viewCurriculum" class="view">
+      <div class="quran-strip">
+        <div style="font-size:0.92rem;font-weight:800;color:var(--primary);">
+          مقرر القرآن الكريم في التعليم العام — المنهج السعودي (الحفظ والتلاوة)
+        </div>
+        <div class="stage-filter-row" id="curriculumStageChips">
+          <button class="stage-chip active" data-group="elementary">الابتدائية (1 - 6)</button>
+          <button class="stage-chip" data-group="middle">المتوسطة (1 - 3)</button>
+          <button class="stage-chip" data-group="secondary">الثانوية والمقررات</button>
+        </div>
       </div>
-      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
-        اختر المرحلة أو الصف الدراسي للانتقال مباشرة إلى السور والمواضع القرآنية للحفظ والمراجعة:
-      </p>
-      <div class="stage-tabs" id="stageTabs">
-        <button class="stage-tab-btn active" data-stage="early">الطفولة المبكرة</button>
-        <button class="stage-tab-btn" data-stage="elementary">الابتدائية</button>
-        <button class="stage-tab-btn" data-stage="middle">المتوسطة</button>
-        <button class="stage-tab-btn" data-stage="secondary">الثانوية</button>
-      </div>
-      <div id="curriculumContent"></div>
-    </div>
-  </div>
+      <div id="curriculumListContainer"></div>
+    </section>
+  </main>
 
   <div class="modal-backdrop" id="supportModal" aria-hidden="true">
     <div class="modal-card">
@@ -1045,6 +1062,10 @@
     <button class="nav-item" data-target="viewPrayer">
       <span class="nav-icon">🕌</span>
       <span>الصلاة</span>
+    </button>
+    <button class="nav-item" data-target="viewCurriculum">
+      <span class="nav-icon">🎓</span>
+      <span>المنهج</span>
     </button>
   </nav>
 
@@ -1141,220 +1162,277 @@
       }
     });
 
-    // المراحل الدراسية حسب المنهج السعودي
-    const SAUDI_CURRICULUM = {
-      early: [
-        {
-          grade: 'الطفولة المبكرة — المستوى الأول (KG1)',
-          desc: 'تنمية الألفة مع القرآن الكريم وحفظ قصار السور السهلة بالتكرار.',
-          surahs: [
-            { num: 1, label: 'الفاتحة' },
-            { num: 112, label: 'الإخلاص' },
-            { num: 113, label: 'الفلق' },
-            { num: 114, label: 'الناس' }
-          ]
-        },
-        {
-          grade: 'الطفولة المبكرة — المستوى الثاني (KG2)',
-          desc: 'ترسيخ السور القصيرة والتعرف على معانيها المبسطة.',
-          surahs: [
-            { num: 108, label: 'الكوثر' },
-            { num: 110, label: 'النصر' },
-            { num: 111, label: 'المسد' },
-            { num: 106, label: 'قريش' }
-          ]
-        },
-        {
-          grade: 'الطفولة المبكرة — المستوى الثالث (KG3)',
-          desc: 'التهيئة للمرحلة الابتدائية وحفظ مجموعة أوسع من قصار السور.',
-          surahs: [
-            { num: 105, label: 'الفيل' },
-            { num: 107, label: 'الماعون' },
-            { num: 109, label: 'الكافرون' },
-            { num: 103, label: 'العصر' }
-          ]
-        }
-      ],
+    // مقرر القرآن الكريم في التعليم العام (مطابق للجدول السعودي)
+    const SAUDI_SYLLABUS = {
       elementary: [
         {
-          grade: 'الصف الأول الابتدائي',
-          desc: 'مقررات القرآن الكريم والدراسات الإسلامية للمرحلة الابتدائية.',
-          surahs: [
-            { num: 1, label: 'الفاتحة' },
-            { num: 103, label: 'العصر' },
-            { num: 108, label: 'الكوثر' },
-            { num: 112, label: 'الإخلاص' },
-            { num: 113, label: 'الفلق' },
-            { num: 114, label: 'الناس' }
+          grade: 'الأول الابتدائي (حفظ فقط)',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة الفاتحة، ومن سورة الناس إلى سورة القارعة',
+              recite: '— (حفظ فقط)',
+              links: [{ n: 1, t: 'الفاتحة' }, { n: 114, t: 'الناس' }, { n: 101, t: 'القارعة' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'من سورة العاديات إلى سورة الضحى',
+              recite: '— (حفظ فقط)',
+              links: [{ n: 100, t: 'العاديات' }, { n: 93, t: 'الضحى' }]
+            }
           ]
         },
         {
-          grade: 'الصف الثاني الابتدائي',
-          desc: 'مواصلة حفظ قصار السور وتطبيق آداب التلاوة.',
-          surahs: [
-            { num: 99, label: 'الزلزلة' },
-            { num: 102, label: 'التكاثر' },
-            { num: 105, label: 'الفيل' },
-            { num: 106, label: 'قريش' },
-            { num: 107, label: 'الماعون' }
+          grade: 'الثاني الابتدائي (حفظ فقط)',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'من سورة الليل إلى سورة البروج',
+              recite: '— (حفظ فقط)',
+              links: [{ n: 92, t: 'الليل' }, { n: 85, t: 'البروج' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'من سورة الانشقاق إلى سورة النازعات',
+              recite: '— (حفظ فقط)',
+              links: [{ n: 84, t: 'الانشقاق' }, { n: 79, t: 'النازعات' }]
+            }
           ]
         },
         {
-          grade: 'الصف الثالث الابتدائي',
-          desc: 'حفظ سور مختارة من جزء عمّ وفهم المعاني الأساسية.',
-          surahs: [
-            { num: 91, label: 'الشمس' },
-            { num: 93, label: 'الضحى' },
-            { num: 94, label: 'الشرح' },
-            { num: 95, label: 'التين' },
-            { num: 96, label: 'العلق' }
+          grade: 'الثالث الابتدائي',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة النبأ، وسورة المرسلات',
+              recite: 'من سورة المدثر إلى سورة الملك',
+              links: [{ n: 78, t: 'النبأ' }, { n: 77, t: 'المرسلات' }, { n: 74, t: 'المدثر' }, { n: 67, t: 'الملك' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة الإنسان، وسورة القيامة',
+              recite: 'من سورة التحريم إلى سورة المجادلة',
+              links: [{ n: 76, t: 'الإنسان' }, { n: 75, t: 'القيامة' }, { n: 66, t: 'التحريم' }, { n: 58, t: 'المجادلة' }]
+            }
           ]
         },
         {
-          grade: 'الصف الرابع الابتدائي',
-          desc: 'توسيع الحفظ في جزء عمّ ومراجعة السور السابقة.',
-          surahs: [
-            { num: 87, label: 'الأعلى' },
-            { num: 88, label: 'الغاشية' },
-            { num: 89, label: 'الفجر' },
-            { num: 90, label: 'البلد' },
-            { num: 92, label: 'الليل' }
+          grade: 'الرابع الابتدائي',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة المدثر، وسورة المزمل',
+              recite: 'من سورة الحديد إلى سورة الذاريات',
+              links: [{ n: 74, t: 'المدثر' }, { n: 73, t: 'المزمل' }, { n: 57, t: 'الحديد' }, { n: 51, t: 'الذاريات' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة الجن، وسورة نوح',
+              recite: 'من سورة ق إلى سورة الجاثية',
+              links: [{ n: 72, t: 'الجن' }, { n: 71, t: 'نوح' }, { n: 50, t: 'ق' }, { n: 45, t: 'الجاثية' }]
+            }
           ]
         },
         {
-          grade: 'الصف الخامس الابتدائي',
-          desc: 'إتقان الحفظ والتجويد للمقررات الابتدائية العليا.',
-          surahs: [
-            { num: 78, label: 'النبأ' },
-            { num: 79, label: 'النازعات' },
-            { num: 80, label: 'عبس' },
-            { num: 81, label: 'التكوير' },
-            { num: 82, label: 'الإنفطار' }
+          grade: 'الخامس الابتدائي',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة المعارج',
+              recite: 'الدخان، الزخرف، الشورى، فصلت',
+              links: [{ n: 70, t: 'المعارج' }, { n: 44, t: 'الدخان' }, { n: 43, t: 'الزخرف' }, { n: 42, t: 'الشورى' }, { n: 41, t: 'فصلت' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة الحاقة',
+              recite: 'غافر، الزمر',
+              links: [{ n: 69, t: 'الحاقة' }, { n: 40, t: 'غافر' }, { n: 39, t: 'الزمر' }]
+            }
           ]
         },
         {
-          grade: 'الصف السادس الابتدائي',
-          desc: 'ختم مقررات المرحلة الابتدائية والتهيئة للمرحلة المتوسطة.',
-          surahs: [
-            { num: 83, label: 'المطففين' },
-            { num: 84, label: 'الإنشقاق' },
-            { num: 85, label: 'البروج' },
-            { num: 86, label: 'الطارق' },
-            { num: 97, label: 'القدر' }
+          grade: 'السادس الابتدائي',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة القلم',
+              recite: 'ص، الصافات، يس، فاطر',
+              links: [{ n: 68, t: 'القلم' }, { n: 38, t: 'ص' }, { n: 37, t: 'الصافات' }, { n: 36, t: 'يس' }, { n: 35, t: 'فاطر' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة الملك',
+              recite: 'سبأ، الأحزاب، السجدة',
+              links: [{ n: 67, t: 'الملك' }, { n: 34, t: 'سبأ' }, { n: 33, t: 'الأحزاب' }, { n: 32, t: 'السجدة' }]
+            }
           ]
         }
       ],
       middle: [
         {
-          grade: 'الصف الأول المتوسط',
-          desc: 'القرآن الكريم والدراسات الإسلامية — المرحلة المتوسطة.',
-          surahs: [
-            { num: 67, label: 'الملك' },
-            { num: 68, label: 'القلم' },
-            { num: 69, label: 'الحاقة' },
-            { num: 55, label: 'الرحمن' }
+          grade: 'الأول المتوسط',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة التحريم، وسورة الطلاق',
+              recite: 'سورة النمل، وسورة القصص',
+              links: [{ n: 66, t: 'التحريم' }, { n: 65, t: 'الطلاق' }, { n: 27, t: 'النمل' }, { n: 28, t: 'القصص' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة التغابن',
+              recite: 'العنكبوت، الروم، لقمان',
+              links: [{ n: 64, t: 'التغابن' }, { n: 29, t: 'العنكبوت' }, { n: 30, t: 'الروم' }, { n: 31, t: 'لقمان' }]
+            }
           ]
         },
         {
-          grade: 'الصف الثاني المتوسط',
-          desc: 'حفظ وتلاوة السور المقررة وتدبر المعاني والهدايات.',
-          surahs: [
-            { num: 56, label: 'الواقعة' },
-            { num: 70, label: 'المعارج' },
-            { num: 71, label: 'نوح' },
-            { num: 72, label: 'الجن' }
+          grade: 'الثاني المتوسط',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة المنافقون، وسورة الجمعة',
+              recite: 'الحج، المؤمنون، النور إلى آية (40)',
+              links: [{ n: 63, t: 'المنافقون' }, { n: 62, t: 'الجمعة' }, { n: 22, t: 'الحج' }, { n: 23, t: 'المؤمنون' }, { n: 24, t: 'النور' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة الصف، وسورة الممتحنة',
+              recite: 'النور من آية (41)، الفرقان، الشعراء',
+              links: [{ n: 61, t: 'الصف' }, { n: 60, t: 'الممتحنة' }, { n: 24, t: 'النور' }, { n: 25, t: 'الفرقان' }, { n: 26, t: 'الشعراء' }]
+            }
           ]
         },
         {
-          grade: 'الصف الثالث المتوسط',
-          desc: 'استكمال مقررات المرحلة المتوسطة والتهيئة للمرحلة الثانوية.',
-          surahs: [
-            { num: 73, label: 'المزمل' },
-            { num: 74, label: 'المدثر' },
-            { num: 75, label: 'القيامة' },
-            { num: 76, label: 'الإنسان' },
-            { num: 77, label: 'المرسلات' }
+          grade: 'الثالث المتوسط',
+          semesters: [
+            {
+              title: 'الفصل الدراسي الأول',
+              memorize: 'سورة الحجرات',
+              recite: 'سورة الكهف، وسورة مريم',
+              links: [{ n: 49, t: 'الحجرات' }, { n: 18, t: 'الكهف' }, { n: 19, t: 'مريم' }]
+            },
+            {
+              title: 'الفصل الدراسي الثاني',
+              memorize: 'سورة المجادلة',
+              recite: 'سورة طه، وسورة الأنبياء',
+              links: [{ n: 58, t: 'المجادلة' }, { n: 20, t: 'طه' }, { n: 21, t: 'الأنبياء' }]
+            }
           ]
         }
       ],
       secondary: [
         {
-          grade: 'المرحلة الثانوية — السنة الأولى المشتركة',
-          desc: 'نظام المسارات: القرآن الكريم والدراسات الإسلامية في السنة المشتركة.',
-          surahs: [
-            { num: 36, label: 'يس' },
-            { num: 48, label: 'الفتح' },
-            { num: 49, label: 'الحجرات' },
-            { num: 67, label: 'الملك' }
+          grade: 'ثانوي: المستوى الثالث',
+          semesters: [
+            {
+              title: 'أدبي',
+              memorize: 'النجم، القمر، الرحمن',
+              recite: 'الأنعام، الأعراف، الأنفال',
+              links: [{ n: 53, t: 'النجم' }, { n: 54, t: 'القمر' }, { n: 55, t: 'الرحمن' }, { n: 6, t: 'الأنعام' }, { n: 7, t: 'الأعراف' }, { n: 8, t: 'الأنفال' }]
+            },
+            {
+              title: 'إداري وعلمي',
+              memorize: 'القمر، الرحمن',
+              recite: 'يونس، هود، يوسف (أو التوبة، يونس إلى آية 70)',
+              links: [{ n: 54, t: 'القمر' }, { n: 55, t: 'الرحمن' }, { n: 10, t: 'يونس' }, { n: 11, t: 'هود' }, { n: 12, t: 'يوسف' }]
+            }
           ]
         },
         {
-          grade: 'المرحلة الثانوية — المسار الشرعي / العام',
-          desc: 'تعميق الحفظ والتفسير والتجويد وفق خطة المسارات.',
-          surahs: [
-            { num: 2, label: 'البقرة' },
-            { num: 18, label: 'الكهف' },
-            { num: 32, label: 'السجدة' },
-            { num: 55, label: 'الرحمن' }
+          grade: 'ثانوي: المستوى الرابع',
+          semesters: [
+            {
+              title: 'أدبي',
+              memorize: 'ق، الذاريات، الطور',
+              recite: 'التوبة، يونس، هود، يوسف',
+              links: [{ n: 50, t: 'ق' }, { n: 51, t: 'الذاريات' }, { n: 52, t: 'الطور' }, { n: 9, t: 'التوبة' }, { n: 12, t: 'يوسف' }]
+            },
+            {
+              title: 'إداري',
+              memorize: 'الطور، النجم',
+              recite: 'يونس من آية (71)، هود، يوسف',
+              links: [{ n: 52, t: 'الطور' }, { n: 53, t: 'النجم' }, { n: 10, t: 'يونس' }, { n: 11, t: 'هود' }, { n: 12, t: 'يوسف' }]
+            }
           ]
         },
         {
-          grade: 'المرحلة الثانوية — مسارات التخصص (الحاسب، الصحة، الإدارة)',
-          desc: 'ورد يومي ومراجعة مركزة للسور المقررة في نظام المسارات.',
-          surahs: [
-            { num: 3, label: 'آل عمران' },
-            { num: 12, label: 'يوسف' },
-            { num: 56, label: 'الواقعة' },
-            { num: 67, label: 'الملك' }
+          grade: 'ثانوي: المستوى الخامس والسادس',
+          semesters: [
+            {
+              title: 'المستوى الخامس (أدبي / إداري)',
+              memorize: 'أدبي: محمد، الفتح، الحجرات • إداري: ق، الذاريات',
+              recite: 'أدبي: البقرة، آل عمران إلى آية (132) • إداري: الأنعام، الأعراف إلى آية (58)',
+              links: [{ n: 47, t: 'محمد' }, { n: 48, t: 'الفتح' }, { n: 49, t: 'الحجرات' }, { n: 2, t: 'البقرة' }, { n: 3, t: 'آل عمران' }]
+            },
+            {
+              title: 'المستوى السادس (أدبي / إداري / علمي)',
+              memorize: 'أدبي: الدخان، الجاثية، الأحقاف • إداري: الفتح، الحجرات • علمي: الطور، النجم',
+              recite: 'أدبي: آل عمران من آية (133)، النساء، المائدة • إداري: الأعراف من آية (59)، الأنفال • علمي: الأنفال، التوبة',
+              links: [{ n: 44, t: 'الدخان' }, { n: 45, t: 'الجاثية' }, { n: 46, t: 'الأحقاف' }, { n: 4, t: 'النساء' }, { n: 5, t: 'المائدة' }, { n: 8, t: 'الأنفال' }, { n: 9, t: 'التوبة' }]
+            }
+          ]
+        },
+        {
+          grade: 'مقررات: قرآن 1 (المشترك) وقرآن 2 (الاختياري)',
+          semesters: [
+            {
+              title: 'مقررات: قرآن 1 (المشترك)',
+              memorize: 'الرحمن، الواقعة، الحديد',
+              recite: 'التوبة، يونس، هود، يوسف، الرعد، إبراهيم، الحجر، النحل، الإسراء',
+              links: [{ n: 55, t: 'الرحمن' }, { n: 56, t: 'الواقعة' }, { n: 57, t: 'الحديد' }, { n: 17, t: 'الإسراء' }]
+            },
+            {
+              title: 'مقررات: قرآن 2 (الاختياري)',
+              memorize: 'ق، الذاريات، الطور، النجم، القمر',
+              recite: 'النساء، المائدة، الأنعام، الأعراف، الأنفال',
+              links: [{ n: 50, t: 'ق' }, { n: 51, t: 'الذاريات' }, { n: 52, t: 'الطور' }, { n: 53, t: 'النجم' }, { n: 54, t: 'القمر' }]
+            }
           ]
         }
       ]
     };
 
-    const curriculumModal = document.getElementById('curriculumModal');
-    const curriculumContent = document.getElementById('curriculumContent');
+    const curriculumListContainer = document.getElementById('curriculumListContainer');
 
-    function renderCurriculumStage(stageKey) {
-      const list = SAUDI_CURRICULUM[stageKey] || [];
-      curriculumContent.innerHTML = list.map((item) => `
+    function renderSyllabusGroup(groupKey) {
+      const items = SAUDI_SYLLABUS[groupKey] || [];
+      curriculumListContainer.innerHTML = items.map((g) => `
         <div class="grade-card">
-          <div class="grade-title">${item.grade}</div>
-          <div class="grade-desc">${item.desc}</div>
-          <div class="grade-surahs">
-            ${item.surahs.map((s) => `
-              <button class="chip-btn accent" onclick="selectCurriculumSurah(${s.num})">${s.num}. ${s.label}</button>
+          <div class="grade-title">${g.grade}</div>
+          <div class="sem-grid">
+            ${g.semesters.map((s) => `
+              <div class="sem-box">
+                <div class="sem-title">${s.title}</div>
+                <div class="syllabus-line"><strong>الحفظ:</strong> ${s.memorize}</div>
+                <div class="syllabus-line"><strong>التلاوة:</strong> ${s.recite}</div>
+                <div class="surah-pill-list">
+                  ${(s.links || []).map((lk) => `
+                    <button class="chip-btn accent" onclick="openSurahFromSyllabus(${lk.n})">${lk.n}. ${lk.t}</button>
+                  `).join('')}
+                </div>
+              </div>
             `).join('')}
           </div>
         </div>
       `).join('');
     }
 
-    async function selectCurriculumSurah(surahNum) {
-      curriculumModal.classList.remove('open');
+    async function openSurahFromSyllabus(surahNum) {
       switchToView('viewQuran');
       document.getElementById('surahSelect').value = String(surahNum);
       await fetchSurah(surahNum);
     }
 
-    document.getElementById('curriculumOpenBtn').addEventListener('click', () => {
-      curriculumModal.classList.add('open');
-    });
-    document.getElementById('curriculumCloseBtn').addEventListener('click', () => {
-      curriculumModal.classList.remove('open');
-    });
-    curriculumModal.addEventListener('click', (e) => {
-      if (e.target === curriculumModal) curriculumModal.classList.remove('open');
-    });
-
-    document.querySelectorAll('.stage-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.stage-tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderCurriculumStage(btn.dataset.stage);
+    document.querySelectorAll('.stage-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.stage-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderSyllabusGroup(chip.dataset.group);
       });
     });
 
-    renderCurriculumStage('early');
+    renderSyllabusGroup('elementary');
 
     const notifyPromptBar = document.getElementById('notifyPromptBar');
     function updateNotifyPromptVisibility() {
@@ -1407,8 +1485,8 @@
 
     document.getElementById('shareSiteBtn').addEventListener('click', async () => {
       const shareData = {
-        title: 'نور القرآن الكريم | المصحف والأذكار والصلاة',
-        text: 'تطبيق نور القرآن الكريم — المصحف الكريم، الأذكار، المسبحة، وأوقات الصلاة والإقامة.',
+        title: 'نور القرآن الكريم | المصحف والأذكار والصلاة والمنهج',
+        text: 'تطبيق نور القرآن الكريم — المصحف الكريم، الأذكار، المسبحة، أوقات الصلاة والإقامة، ومقرر القرآن في المنهج السعودي.',
         url: window.location.href
       };
       try {
